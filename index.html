@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cat Facts</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="container">
+    <div class="card">
+      <div class="cat">🐱</div>
+
+      <h1>Cat Facts</h1>
+
+      <p id="fact">
+        Click the button to get a cat fact.
+      </p>
+
+      <button id="factBtn">
+        New Fact
+      </button>
+    </div>
+  </main>
+
+  <script>
+    const factEl = document.getElementById("fact");
+    const btn = document.getElementById("factBtn");
+
+    async function getFact() {
+      try {
+        factEl.textContent = "Loading...";
+
+        const response = await fetch(
+          "https://catfact.ninja/fact"
+        );
+
+        const data = await response.json();
+
+        factEl.textContent = data.fact;
+      } catch (error) {
+        factEl.textContent =
+          "Unable to load a cat fact 😿";
+      }
+    }
+
+    btn.addEventListener("click", getFact);
+
+    getFact();
+  </script>
+
+</body>
+</html>
